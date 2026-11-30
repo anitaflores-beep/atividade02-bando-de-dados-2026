@@ -1,0 +1,48 @@
+CREATE TABLE tutores (
+    id_tutor SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+   numero VARCHAR(100) NOT NULL,
+    endereco TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE animais (
+    id_animais SERIAL PRIMARY KEY,
+    id_tutor VARCHAR(50) NOT NULL,
+    nome INT,
+   sexo TEXT,
+    idade INT NOT NULL UNIQUE
+        REFERENCES tutores (id_tutor)
+);
+
+CREATE TABLE fichas_medicas (
+    id_ficha SERIAL PRIMARY KEY,
+    id_animais VARCHAR(100) NOT NULL REFERENCES animais(id_animais)
+    doenca VARCHAR(10),
+    data_cadastro DATE
+);
+
+CREATE TABLE consultas (
+    id_cosulta SERIAL PRIMARY KEY,
+    id_animais VARCHAR(100) NOT NULL REFERENCES animais( id_animais)
+   numero VARCHAR(100) NOT NULL,
+    endereco TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE procedimentos (
+    id_cosulta SERIAL PRIMARY KEY,
+    id_procedimentos VARCHAR(100) NOT NULL REFERENCES animais( id_animais)
+   data_consulta VARCHAR(100) NOT NULL,
+    diaginostico TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE consulta_procedimentos (
+    id_consultas INT NOT NULL REFERENCES consultas(id_consultas)
+    id_procedimentos VARCHAR(100) NOT NULL REFERENCES procedimentos( id_procedimentos)
+   nome VARCHAR(100) NOT NULL,
+  descricao TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
